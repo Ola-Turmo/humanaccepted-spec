@@ -58,8 +58,19 @@ func main() {
 			continue
 		}
 		name, _ := receipt["name"].(string)
-		if v, _ := receipt["version"].(float64); v != 1 {
-			fmt.Fprintf(os.Stderr, "  ✗ %s: expected version=1, got %v\n", fname, receipt["version"])
+		if v, _ := receipt["version"].(float64); v != 1 && v != 2 {
+			fmt.Fprintf(os.Stderr, "  ✗ %s: expected version=1 or 2, got %v\n", fname, receipt["version"])
+			failed++
+			continue
+		}
+		// v1.1: kind defaults to "accept" for backwards compat with v1.0.0
+		kind, _ := receipt["kind"].(string)
+		if kind == "" {
+			kind = "accept"
+		}
+		validKinds := map[string]bool{"accept": true, "tool_call": true, "sub_agent": true, "model_invocation": true}
+		if !validKinds[kind] {
+			fmt.Fprintf(os.Stderr, "  ✗ %s: unknown kind %q\n", fname, kind)
 			failed++
 			continue
 		}

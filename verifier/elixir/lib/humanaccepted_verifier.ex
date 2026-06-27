@@ -1,6 +1,6 @@
 defmodule HumanAccepted.Verifier do
   @moduledoc """
-  Reference verifier for the HumanAccepted receipt format v1.0.0.
+  Reference verifier for the HumanAccepted receipt format v1.1 (extends v1.0.0).
   Byte-exact with the Python, Go, TypeScript, and Rust reference verifiers.
   No external deps. Pure function.
   """
@@ -48,7 +48,7 @@ defmodule HumanAccepted.Verifier do
       not is_map_key(receipt, "version") ->
         fail("missing version")
 
-      receipt["version"] != 1 ->
+      receipt["version"] != 1 and receipt["version"] != 2 ->
         fail("unsupported version: #{inspect(receipt["version"])}")
 
       not is_map_key(receipt, "signatures") ->

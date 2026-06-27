@@ -43,7 +43,11 @@ function publicKeyFromHexOrBytes(input) {
 
 function verify(receipt, publicKey) {
   if (typeof receipt !== "object" || receipt === null) return { valid: false, reason: "not an object" };
-  if (receipt.version !== 1) return { valid: false, reason: "version != 1" };
+  if (receipt.version !== 1 && receipt.version !== 2) return { valid: false, reason: "version != 1 or 2" };
+  // v1.1: validate kind if present (defaults to "accept")
+  const validKinds = new Set(["accept", "tool_call", "sub_agent", "model_invocation"]);
+  const kind = receipt.kind ?? "accept";
+  if (!validKinds.has(kind)) return { valid: false, reason: "unknown kind: " + kind };
   const sigs = receipt.signatures ?? {};
   const sigStr = sigs.tenant_ed25519;
   if (!sigStr) return { valid: false, reason: "missing tenant_ed25519" };

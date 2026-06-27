@@ -55,8 +55,14 @@ export function verify(receipt: unknown, publicKey: VerificationKey): Verdict {
     return { valid: false, reason: "receipt is not an object" };
   }
   const r = receipt as Record<string, unknown>;
-  if (r.version !== 1) {
+  if (r.version !== 1 && r.version !== 2) {
     return { valid: false, reason: `unsupported version: ${r.version}` };
+  }
+  // v1.1: validate `kind` if present (defaults to "accept" for v1.0.0 backwards compat).
+  const VALID_KINDS = new Set(["accept", "tool_call", "sub_agent", "model_invocation"]);
+  const kind = (r.kind as string | undefined) ?? "accept";
+  if (!VALID_KINDS.has(kind)) {
+    return { valid: false, reason: `unknown kind: ${kind}; expected one of ${[...VALID_KINDS].join(", ")}` };
   }
   const sigs = (r.signatures as Record<string, unknown> | undefined) ?? {};
   const sigStr = sigs.tenant_ed25519 as string | undefined;

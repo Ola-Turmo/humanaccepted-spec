@@ -1,0 +1,35 @@
+{
+  "name": "13: sub_agent completed — full chain, with tool_calls_count=4",
+  "kind": "sub_agent",
+  "version": 2,
+  "id": "rcp_V1300000000000000000000000",
+  "issued_at": "2026-06-27T12:00:02.000Z",
+  "tenant": {
+    "id": "tn_SUBAG001",
+    "name": "Sub Agent Corp",
+    "domain": "subs.test"
+  },
+  "parent": {
+    "agent_id": "agt_main",
+    "run_id": "run_SUB0000000000000000000"
+  },
+  "child": {
+    "agent_id": "agt_researcher",
+    "type": "anthropic:claude-sonnet-4.6",
+    "task": "summarize the 3 articles",
+    "started_at": "2026-06-27T12:00:01.500Z",
+    "completed_at": "2026-06-27T12:00:01.950Z",
+    "status": "completed",
+    "result_hash": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+    "result_ref": "r2://humanaccepted-payloads/sub-result-13.json",
+    "tool_calls_count": 4
+  },
+  "chain": {
+    "prev": null,
+    "run_id": "run_SUB0000000000000000000"
+  },
+  "signatures": {
+    "tenant_ed25519": "ed25519:ab8cba5049003266d946ca06f9a007a56bf7700bce1713e1081831ef342b6ec73c80336e413372381d7bb21eea30e203c4f7b2bda975a63f9a75f448e0ccff0a",
+    "cf_attestation": null
+  }
+}
