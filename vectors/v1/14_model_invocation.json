@@ -1,0 +1,36 @@
+{
+  "name": "14: model_invocation — full prompt + response + token counts",
+  "kind": "model_invocation",
+  "version": 2,
+  "id": "rcp_V1400000000000000000000000",
+  "issued_at": "2026-06-27T12:00:00.100Z",
+  "tenant": {
+    "id": "tn_MODEL01",
+    "name": "Model Invocation Corp",
+    "domain": "models.test"
+  },
+  "agent": {
+    "id": "agt_main",
+    "run_id": "run_MODEL000000000000000000"
+  },
+  "model": {
+    "provider": "openai",
+    "model": "gpt-5.5",
+    "model_version": "gpt-5.5-2026-06-15",
+    "prompt_hash": "sha256:6666666666666666666666666666666666666666666666666666666666666666",
+    "prompt_ref": "r2://humanaccepted-payloads/prompt-14.json",
+    "response_hash": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+    "response_ref": "r2://humanaccepted-payloads/response-14.json",
+    "input_tokens": 1240,
+    "output_tokens": 380,
+    "duration_ms": 2100
+  },
+  "chain": {
+    "prev": null,
+    "run_id": "run_MODEL000000000000000000"
+  },
+  "signatures": {
+    "tenant_ed25519": "ed25519:6a2dbeaf0cbaa687d9988a084f58050bd2621d2cbaf93b8563ad384e119606d36224f0bd9cf3cb18ac9bec3defd8993cec5dca88b55b4af1fd786ea8053cc005",
+    "cf_attestation": null
+  }
+}

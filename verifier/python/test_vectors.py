@@ -58,8 +58,10 @@ def _check_one(vector_path: Path, keys: dict) -> tuple[bool, str]:
     name = receipt.get("name", vector_path.name)
 
     # Structural pre-checks: version, signature shape, etc.
-    if receipt.get("version") != 1:
-        return False, f"{name}: expected version=1, got {receipt.get('version')!r}"
+    # v1.0.0 vectors have version=1 (kind=accept); v1.1 vectors have
+    # version=2 (kind ∈ accept|tool_call|sub_agent|model_invocation).
+    if receipt.get("version") not in (1, 2):
+        return False, f"{name}: expected version in (1, 2), got {receipt.get('version')!r}"
     sigs = receipt.get("signatures") or {}
     sig = sigs.get("tenant_ed25519")
     if not sig or not sig.startswith("ed25519:"):

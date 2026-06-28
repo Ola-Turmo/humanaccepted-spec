@@ -34,9 +34,15 @@ pub fn verify(receipt_json: &str, pub_key: &VerifyingKey) -> Verdict {
         Some(o) => o, None => return Verdict::fail("receipt is not an object"),
     };
     match obj.get("version").and_then(|v| v.as_i64()) {
-        Some(1) => {}
+        Some(1) | Some(2) => {}
         Some(v) => return Verdict::fail(format!("unsupported version: {}", v)),
         None => return Verdict::fail("missing version"),
+    }
+    // v1.1: kind defaults to "accept" for backwards compat with v1.0.0
+    let kind = obj.get("kind").and_then(|v| v.as_str()).unwrap_or("accept");
+    let valid_kinds = ["accept", "tool_call", "sub_agent", "model_invocation"];
+    if !valid_kinds.contains(&kind) {
+        return Verdict::fail(format!("unknown kind: {}", kind));
     };
     let sigs = match obj.get("signatures").and_then(|s| s.as_object()) {
         Some(s) => s, None => return Verdict::fail("missing signatures"),

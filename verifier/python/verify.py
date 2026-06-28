@@ -23,7 +23,7 @@ from cryptography.exceptions import InvalidSignature
 from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 from cryptography.hazmat.primitives.serialization import load_der_public_key, load_pem_public_key
 
-VERSION = "0.1.0"
+VERSION = "1.1.0"
 
 
 def canonical_bytes(obj: Any) -> bytes:
@@ -76,11 +76,22 @@ def _public_key_from_hex_or_pem(s: str) -> Ed25519PublicKey:
 
 
 def verify(receipt: dict, public_key: Ed25519PublicKey) -> tuple[bool, str]:
-    """Returns (ok, reason). reason is human-readable."""
+    """Returns (ok, reason). reason is human-readable.
+    Conformance: accepts v1.0.0 (version=1, kind=accept) and v1.1
+    (version=2, kind in {accept, tool_call, sub_agent, model_invocation}).
+    """
     if not isinstance(receipt, dict):
         return False, "receipt is not an object"
-    if receipt.get("version") != 1:
-        return False, f"unsupported version: {receipt.get('version')!r}"
+    version = receipt.get("version")
+    if version not in (1, 2):
+        return False, f"unsupported version: {version!r}"
+
+    # v1.1: validate `kind` if present (default 'accept' for v1.0.0 backwards compat).
+    kind = receipt.get("kind", "accept")
+    valid_kinds = {"accept", "tool_call", "sub_agent", "model_invocation"}
+    if kind not in valid_kinds:
+        return False, f"unknown kind: {kind!r}; expected one of {sorted(valid_kinds)}"
+
     sigs = receipt.get("signatures") or {}
     sig_hex = sigs.get("tenant_ed25519")
     if not sig_hex:
@@ -106,8 +117,6 @@ def verify(receipt: dict, public_key: Ed25519PublicKey) -> tuple[bool, str]:
     except InvalidSignature:
         return False, "tenant signature did not verify"
 
-    # Optional: also check the canonical form is byte-identical to a round-trip
-    # (catches any field that wasn't in the original source).
     return True, "valid"
 
 

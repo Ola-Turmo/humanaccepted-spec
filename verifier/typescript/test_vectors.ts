@@ -50,8 +50,10 @@ function iterVectors(): string[] {
 function checkOne(vectorName: string, file: string, keys: KeysFile): { ok: boolean; detail: string } {
   const receipt = JSON.parse(file);
   const name = receipt.name;
-  if (receipt.version !== 1) {
-    return { ok: false, detail: `${name}: expected version=1, got ${receipt.version}` };
+  // v1.0.0 vectors have version=1 (kind=accept); v1.1 vectors have
+  // version=2 (kind ∈ accept|tool_call|sub_agent|model_invocation).
+  if (receipt.version !== 1 && receipt.version !== 2) {
+    return { ok: false, detail: `${name}: expected version in (1, 2), got ${receipt.version}` };
   }
   const sigs = receipt.signatures ?? {};
   const sig = sigs.tenant_ed25519;

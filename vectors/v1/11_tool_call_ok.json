@@ -1,0 +1,42 @@
+{
+  "name": "11: tool_call ok — happy path with chain.prev=null",
+  "kind": "tool_call",
+  "version": 2,
+  "id": "rcp_V1100000000000000000000000",
+  "issued_at": "2026-06-27T12:00:00.000Z",
+  "tenant": {
+    "id": "tn_TOOL001",
+    "name": "Tool Call Corp",
+    "domain": "tools.test"
+  },
+  "agent": {
+    "id": "agt_main",
+    "type": "openai:gpt-5.5",
+    "run_id": "run_TOOL00000000000000000"
+  },
+  "tool": {
+    "name": "send_email",
+    "version": "1.2.0",
+    "input_hash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+    "input_ref": "r2://humanaccepted-payloads/tool-input-11.json",
+    "output_hash": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+    "output_ref": "r2://humanaccepted-payloads/tool-output-11.json",
+    "duration_ms": 142,
+    "result": "ok"
+  },
+  "policy": {
+    "policy_id": "pol_email_2026_06",
+    "decision": "allow",
+    "rule_hits": [
+      "max_recipients<=50"
+    ]
+  },
+  "chain": {
+    "prev": null,
+    "run_id": "run_TOOL00000000000000000"
+  },
+  "signatures": {
+    "tenant_ed25519": "ed25519:a87fb516759c1e67cd213d9926fe0a91490b352cf3df5bd2f9ff296023856d15826599c01658dcf83b175526a8c273910ce239ab640022a6dde0c6af294ff207",
+    "cf_attestation": null
+  }
+}

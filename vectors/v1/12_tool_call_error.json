@@ -1,0 +1,40 @@
+{
+  "name": "12: tool_call error — denied by policy, chain links to vector 11",
+  "kind": "tool_call",
+  "version": 2,
+  "id": "rcp_V1200000000000000000000000",
+  "issued_at": "2026-06-27T12:00:01.000Z",
+  "tenant": {
+    "id": "tn_TOOL002",
+    "name": "Error Tool Corp",
+    "domain": "errors.test"
+  },
+  "agent": {
+    "id": "agt_main",
+    "type": "anthropic:claude-sonnet-4.6",
+    "run_id": "run_TOOL00000000000000001"
+  },
+  "tool": {
+    "name": "delete_database",
+    "version": "2.0.0",
+    "input_hash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+    "output_hash": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+    "duration_ms": 50,
+    "result": "error"
+  },
+  "policy": {
+    "policy_id": "pol_destructive_2026_06",
+    "decision": "deny",
+    "rule_hits": [
+      "destructive_action_in_sandbox"
+    ]
+  },
+  "chain": {
+    "prev": "rcp_V1100000000000000000000000",
+    "run_id": "run_TOOL00000000000000001"
+  },
+  "signatures": {
+    "tenant_ed25519": "ed25519:e7d1a74e7679ba077610e27261f6ecb982267942c28cb02297acbb9e18116f65b61b10d4488c2c1807e2908eaeae32a8e3a6b3151692296e31fd233772b27f08",
+    "cf_attestation": null
+  }
+}
